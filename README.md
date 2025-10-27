@@ -1,16 +1,56 @@
-# React + Vite
+Quiz App
+A simple, interactive quiz application built with React. Users can answer multiple-choice questions, navigate between them, and view their final score upon completion.
+🚀 Features
+- ✅ Multiple-choice questions with dynamic option rendering
+- ✅ Navigation between questions (Previous / Next)
+- ✅ Answer tracking with visual feedback
+- ✅ Final score calculation and result screen
+- ✅ Restart functionality to retake the quiz
+- ✅ Modular architecture with reusable components
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+📁 Project Structure
+src/
+├── components/
+│   ├── Quiz.js         # Main quiz logic and UI
+│   └── Results.js      # Final score display and restart button
+├── data/
+│   └── questions.js    # Question bank with randomized option IDs
+├── index.css           # Basic styling
+├── App.js              # Root component
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+🧩 How It Works
+- State Management: Uses useState to track userAnswers, currentQuestion, and quiz completion.
+- Answer Selection: handleSelectOption(optionText) updates the answer for the current question.
+- Navigation: goToNext() and goToPrev() allow users to move between questions.
+- Scoring: Results component compares userAnswers to correct answers and displays the score.
+- Restart: Resets all state to initial values for a fresh quiz attempt.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🛠️ Customization
+To add or modify questions, update data/questions.js:
+export const questionBank = [
+  {
+    question: 'What is the capital of France?',
+    options: ['Berlin', 'London', 'Paris', 'Rome'].map(text => ({ id: crypto.randomUUID(), text })),
+    answer: 'Paris',
+  },
+  // Add more questions here
+];
 
-## Expanding the ESLint configuration
+
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🎨 Styling
+Basic styles are defined in index.css. You can customize button states, layout, and typography to match your design preferences.
+
+📚 Future Enhancements
+- ⏱️ Add a timer or countdown
+- 📊 Track correct vs incorrect answers visually
+- 🧩 Modularize into a reusable quiz engine
+- 🧠 Add difficulty levels or categories
+
+
+🧑‍💻 Author
+  This project was originally created by PedroTech, whose tutorials can be found on YouTube @PedroTechnologies. I'm using it as a hands-on learning tool to deepen my understanding of React fundamentals and front-end architecture. While the core structure comes from PedroTech’s excellent walkthroughs, I’m actively building on it — enhancing functionality, refining patterns, and exploring advanced concepts to make it my own.
+
+
